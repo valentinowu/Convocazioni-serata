@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convocazioni Serata</title>
+    <!-- Caricamento di Tailwind CSS per uno stile moderno e responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins per i titoli e Inter per il corpo -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Grigio chiaro */
+        }
+        .title-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            /* Sfumatura fucsia/viola per l'header */
+            background-image: linear-gradient(135deg, #f5d0fe 0%, #a21caf 100%); 
+        }
+        .text-shadow-dark {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navigazione -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-bold text-fuchsia-600 tracking-wider title-font">
+                    Il Menù della Serata
+                </a>
+                <!-- Link di Navigazione (aggiornato con i link alle sezioni) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#birre" class="text-gray-600 hover:text-fuchsia-500 transition duration-150">Birre</a>
+                    <a href="#superalcolici" class="text-gray-600 hover:text-fuchsia-500 transition duration-150">Superalcolici</a>
+                    <a href="#bibite" class="text-gray-600 hover:text-fuchsia-500 transition duration-150">Bibite</a>
+                </nav>
+                <!-- Bottone Mobile Menu -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 transition duration-150">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
+            <a href="#birre" class="block px-4 py-2 text-sm text-gray-700 hover:bg-fuchsia-50 hover:text-fuchsia-600">Birre</a>
+            <a href="#superalcolici" class="block px-4 py-2 text-sm text-gray-700 hover:bg-fuchsia-50 hover:text-fuchsia-600">Superalcolici</a>
+            <a href="#bibite" class="block px-4 py-2 text-sm text-gray-700 hover:bg-fuchsia-50 hover:text-fuchsia-600">Bibite</a>
+        </div>
+    </header>
+
+    <!-- Sezione Hero Principale -->
+    <main class="flex-grow">
+        <section class="hero-bg py-20 sm:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-fuchsia-900 mb-4 leading-tight text-shadow-dark title-font">
+                    Pronto a far serata?
+                </h1>
+                <p class="text-xl sm:text-2xl text-fuchsia-800 mb-8 max-w-3xl mx-auto">
+                    Scegli il tuo drink perfetto tra birre, distillati e bibite. Tutta la nostra selezione, in un solo menù.
+                </p>
+                <a href="#catalogo" class="inline-block bg-fuchsia-600 text-white font-semibold py-3 px-8 rounded-full shadow-xl hover:bg-fuchsia-700 transition duration-300 transform hover:scale-105">
+                    Vai al Menù Completo
+                </a>
+            </div>
+        </section>
+
+        <!-- Sezione Catalogo Generale -->
+        <section id="catalogo" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-800 mb-16 title-font">Il Nostro Roaster</h2>
+
+                <!-- Sottosezione 1: Birre (Ambra/Giallo) -->
+                <div id="birre" class="mb-20">
+                    <h3 class="text-3xl font-bold text-amber-700 mb-8 border-b-2 border-amber-300 pb-2 title-font">🍺 Birre</h3>
+                    <div id="beer-catalog-grid" class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 md:gap-8">
+                        <!-- Le schede birra verranno generate qui dal JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Sottosezione 2: Superalcolici (Verde Scuro) -->
+                <div id="superalcolici" class="mb-20">
+                    <h3 class="text-3xl font-bold text-emerald-700 mb-8 border-b-2 border-emerald-300 pb-2 title-font">🥃 Superalcolici</h3>
+                    <div id="spirits-catalog-grid" class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 md:gap-8">
+                        <!-- Le schede superalcolici verranno generate qui dal JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Sottosezione 3: Bibite (Blu/Azzurro) -->
+                <div id="bibite" class="mb-20">
+                    <h3 class="text-3xl font-bold text-sky-600 mb-8 border-b-2 border-sky-300 pb-2 title-font">🥤 Bibite</h3>
+                    <div id="softdrinks-catalog-grid" class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 md:gap-8">
+                        <!-- Le schede bibite verranno generate qui dal JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; <span id="current-year"></span> Il Menù della Serata. Tutti i diritti riservati.</p>
+            <p class="mt-2 text-gray-400">Bevete responsabilmente. 🔞</p>
+        </div>
+    </footer>
+
+    <!-- Logica JavaScript per il menu mobile e la generazione delle schede -->
+    <script>
+        // --- DATA DEL MENÙ ---
+        const beers = [
+            { name: "Birra Moretti", style: "Pale Lager", notes: "Lager tradizionale italiana, bilanciata e facile da bere.", abv: "4.6%", logoText: "Moretti" },
+            { name: "Ichnusa", style: "Lager di Sardegna", notes: "Birra sarda dal gusto secco e un amaro moderato, colore chiaro.", abv: "4.7%", logoText: "Ichnusa" },
+            { name: "Guinness", style: "Irish Dry Stout", notes: "Note di orzo tostato e caffè, cremosità distintiva grazie all'azoto.", abv: "4.2%", logoText: "Guinness" },
+            { name: "Raffo", style: "Lager Tarantina", notes: "Lager storica del sud Italia, leggera e dissetante, con un carattere deciso.", abv: "4.7%", logoText: "Raffo" },
+            { name: "Asahi Super Dry", style: "Dry Lager Giapponese", notes: "Gusto estremamente secco (Super Dry), pulito e rinfrescante, tipico giapponese.", abv: "5.0%", logoText: "Asahi" },
+            { name: "Edelmeister", style: "Lager/Pilsner", notes: "Una lager europea chiara e di facile bevibilità.", abv: "4.0%", logoText: "Edelmeister" },
+            { name: "Peroni Nastro Azzurro", style: "Premium Lager", notes: "Birra premium italiana dal gusto secco e fragrante, note di mais.", abv: "5.1%", logoText: "Peroni" },
+            { name: "Leffe Blonde", style: "Belgian Blonde Abbey Ale", notes: "Birra d'Abbazia, dolce e fruttata, con un caldo finale speziato.", abv: "6.6%", logoText: "Leffe" },
+            { name: "Heineken", style: "Euro Pale Lager", notes: "Birra internazionale, gusto pulito con una leggera amarezza erbacea.", abv: "5.0%", logoText: "Heineken" },
+            { name: "Beck's", style: "German Pilsner", notes: "Pilsner tedesca classica, luppolata con un finale amarognolo.", abv: "5.0%", logoText: "Beck's" },
+            { name: "Bavaria Premium", style: "Euro Pale Lager", notes: "Lager olandese chiara, dal gusto pulito e leggero.", abv: "5.0%", logoText: "Bavaria" },
+            { name: "Menabrea Original", style: "Premium Lager", notes: "Lager italiana storica, dal gusto pieno e raffinato, con malto d'orzo.", abv: "4.8%", logoText: "Menabrea" },
+        ];
+
+        const spirits = [
+            // Superalcolici aggiornati
+            { name: "Jagermeister", style: "Liquore d'Erbe Tedesco", notes: "Miscela complessa di 56 erbe, spezie e radici. Servito freddo.", abv: "35%", logoText: "Jager" },
+            { name: "Cointreau", style: "Triple Sec", notes: "Liquore all'arancia, dolce e amaro, essenziale nei cocktail.", abv: "40%", logoText: "Cointreau" },
+            { name: "Disaronno", style: "Amaretto Italiano", notes: "Sapore distintivo di mandorle e vaniglia. Ottimo liscio o con ghiaccio.", abv: "28%", logoText: "Disaronno" },
+            { name: "Disaronno Velvet", style: "Liquore Crema", notes: "Versione cremosa e vellutata di Disaronno, servito freddo.", abv: "17%", logoText: "Velvet" },
+            { name: "Amaretto alle Mandorle", style: "Liquore Artigianale", notes: "Ricetta classica a base di mandorle dolci e amare.", abv: "28%", logoText: "Amaretto" }, // Aggiornato logoText
+            { name: "Jagdstolz", style: "Amarezza Botanica", notes: "Liquore alle erbe, simile allo Jager ma con un profilo più intenso.", abv: "35%", logoText: "Jagdstolz" },
+            { name: "Amaro Montenegro", style: "Amaro Italiano", notes: "Miscela segreta di 40 erbe. Dolce e amaro, ottimo digestivo.", abv: "23%", logoText: "Montenegro" },
+            { name: "Amaro del Capo", style: "Amaro Calabrese", notes: "Note di arancia dolce, liquirizia e menta. Servito glaciale.", abv: "35%", logoText: "Capo" },
+            { name: "Jack Daniel's No. 7", style: "Tennessee Whiskey", notes: "Morbido e affumicato grazie al processo di filtraggio a carbone.", abv: "40%", logoText: "Jack D" },
+            // Pampero standard (bianco o oro, non Aniversario)
+            { name: "Pampero Blanco", style: "Rum Bianco Leggero", notes: "Rum venezuelano chiaro e pulito, ideale per Mojito e Cuba Libre.", abv: "40%", logoText: "Pampero" },
+            { name: "Keglevic Dry", style: "Vodka Ungherese", notes: "Vodka dal gusto secco e puro, base versatile per cocktail.", abv: "38%", logoText: "Keglevic" },
+            { name: "Absolut Vodka", style: "Vodka Svedese", notes: "Gusto pulito e corposo. Distillata interamente da grano invernale.", abv: "40%", logoText: "Absolut" },
+            { name: "Gin Bombay Sapphire", style: "London Dry Gin", notes: "Aromi floreali e agrumati dati da 10 botaniche esotiche.", abv: "40%", logoText: "Bombay" },
+            // Captain Morgan Spiced Gold (Rum Scuro/Speziato)
+            { name: "Captain Morgan Spiced Gold", style: "Rum Speziato Caraibico", notes: "Il classico rum speziato scuro con sentori di vaniglia e caramello. Ottimo con Cola.", abv: "35%", logoText: "Morgan" },
+        ];
+
+        const softDrinks = [
+            // Bibite
+            { name: "Lemon Soda", style: "Bibita Gassata al Limone", notes: "Gusto intenso e rinfrescante di limoni italiani.", abv: "0%", logoText: "Lemon" },
+            { name: "Acqua Tonica", style: "Tonic Premium", notes: "Frizzante e pulita, esalta ogni distillato. Ideale con i Gin.", abv: "0%", logoText: "Tonic" },
+            { name: "Coca-Cola Original", style: "Cola Classica", notes: "La bibita gassata più famosa al mondo. Il gusto inconfondibile.", abv: "0%", logoText: "Coca" },
+            { name: "Fanta Orange", style: "Bibita Gassata all'Arancia", notes: "Frizzante e fruttata con vero succo d'arancia.", abv: "0%", logoText: "Fanta" },
+            { name: "Sprite", style: "Bibita Gassata Lemon-Lime", notes: "Rinfrescante combinazione di limone e lime.", abv: "0%", logoText: "Sprite" },
+        ];
+
+        // Mappa dei colori per i placeholder:
+        // { Base-Color: [BG-Color-Code, Text-Color-Code] }
+        const colorMap = {
+            'amber': ['FCD34D', '92400E'],   // Birre (Giallo/Ambra)
+            'emerald': ['34D399', '064E3B'], // Superalcolici (Verde Scuro)
+            'sky': ['7DD3FC', '0369A1'],     // Bibite (Azzurro/Sky Blue)
+        };
+
+        // --- FUNZIONE GENERICA PER CREARE LE SCHEDE ---
+        function generateCards(items, containerId, borderColor, isSoftDrink = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = ''; 
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `bg-white p-4 rounded-xl shadow-xl border-t-4 ${borderColor} hover:shadow-lg transition duration-300 transform hover:scale-[1.02] cursor-pointer`;
+
+                const detailLabel = isSoftDrink ? "Volume:" : "ABV:";
+                const detailValue = isSoftDrink ? "33cl" : item.abv;
+                
+                // Estrae la classe base (es. 'border-amber-500' -> 'amber')
+                const baseColorClass = borderColor.split('-')[1];
+
+                // Ottiene i codici esadecimali per il colore dello sfondo e del testo del placeholder
+                const [bgColor, textColor] = colorMap[baseColorClass] || ['D1D5DB', '4B5563']; // Default grigio se non trovato
+
+                card.innerHTML = `
+                    <div class="mb-2 flex items-center justify-center h-20 w-full p-2">
+                        <!-- Placeholder per l'immagine/logo con colori della sezione -->
+                        <img src="https://placehold.co/100x100/${bgColor}/${textColor}?text=${item.logoText}" alt="Logo ${item.name}" class="h-full w-auto max-w-full object-contain rounded-lg">
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 truncate">${item.name}</h3>
+                    <p class="text-${baseColorClass}-600 text-xs font-semibold uppercase mb-2">${item.style}</p>
+                    <p class="text-gray-600 text-sm mb-3">${item.notes}</p>
+                    <div class="text-sm font-bold text-gray-800">
+                        ${detailLabel} <span class="text-${baseColorClass}-700">${detailValue}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Colori tema:
+            const amberColor = 'border-amber-500'; // Birre (Giallo/Ambra)
+            const emeraldColor = 'border-emerald-600'; // Superalcolici (Verde Scuro)
+            const skyColor = 'border-sky-400'; // Bibite (Blu/Azzurro)
+
+            // Genera le schede per tutte le sezioni, passando il colore del bordo
+            generateCards(beers, 'beer-catalog-grid', amberColor);
+            generateCards(spirits, 'spirits-catalog-grid', emeraldColor);
+            generateCards(softDrinks, 'softdrinks-catalog-grid', skyColor, true);
+
+            // Logica per l'anno corrente nel footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Logica per il toggle del menu mobile
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
